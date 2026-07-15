@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Khavane Kayaks</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/tour.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img src="image/LOGO_1.png" alt="Khavane Kayaks logo"/>
+        <h1>Khavane Kayaks</h1>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a class="active" href="tour.html">Explore Tour</a></li>
+        <li><a href="team.html">Owner</a></li>
+        <li><a href="photo.html">Gallery</a></li>
+        <li><a href="location.html">Location</a></li>
+        <li><a href="reviewform.php">Testimonial</a></li>
+      </ul>
+      <a href="bookingform_new.html" class="book-btn">
+        <i class="fa-solid fa-calendar-check"></i> Book Now
+      </a>
+      <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="tour-hero">
+    <div class="hero-inner" data-aos="fade-up">
+      <h2>Explore Khavane Tours</h2>
+      <p>Serene waters, lush mangroves, and guided adventures for everyone.</p>
+      <a href="#packages" class="btn btn-primary">View Packages</a>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features-section">
+    <h2 class="section-title" data-aos="fade-up">Our Kayaking Tour</h2>
+    <div class="container">
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
+        <img src="image/tour3.jpg" alt="Mangrove Route" class="feature-img" loading="lazy"/>
+        <h3>Stunning routes through hidden mangroves</h3>
+        <p>Explore breathtaking waterways surrounded by lush green mangroves, offering a peaceful and scenic kayaking experience in Konkan.</p>
+      </div>
+
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+        <img src="image/tour1.png" alt="Safety Measures" class="feature-img" loading="lazy"/>
+        <h3>Safety measures and professional guides</h3>
+        <p>Our expert guides ensure a safe adventure with top quality gear, life jackets, and safety briefings before every kayaking trip.</p>
+      </div>
+
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+        <img src="image/tour2.png" alt="For All Levels" class="feature-img" loading="lazy"/>
+        <h3>Perfect for beginners and experienced paddlers</h3>
+        <p>Whether you're a first-timer or a pro, our kayaking experience is tailored to all skill levels for maximum enjoyment.</p>
+      </div>
+
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+        <img src="image/tour4.jpg" alt="Family Kayaking" class="feature-img" loading="lazy"/>
+        <h3>Family-friendly and group-friendly options</h3>
+        <p>Enjoy kayaking with family, friends, or groups, with special packages designed for team outings, school trips, and adventure seekers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section id="packages" class="packages-section">
+    <h2 class="title" data-aos="fade-up">Our Kayak Packages</h2>
+    <p class="subtitle" data-aos="fade-up" data-aos-delay="100">
+      Explore the serene waters of Khavane with our specially curated kayak tour packages.
+      <br>Whether you're a beginner or an adventure seeker, we have something for everyone.
+    </p>
+
+    <div class="tabs" data-aos="fade-up" data-aos-delay="150">
+      <button class="tab active" onclick="showTab(event, 'sunrise')">Sunrise</button>
+      <button class="tab" onclick="showTab(event, 'mangrove')">Mangrove</button>
+      <button class="tab" onclick="showTab(event, 'family')">Family</button>
+      <button class="tab" onclick="showTab(event, 'romantic')">Romantic</button>
+    </div>
+
+    <div class="tab-content active" id="sunrise" data-aos="fade-up" data-aos-delay="200">
+      <div class="package">
+        <img src="image/package-sunrice.webp" alt="Sunrise Kayaking" loading="lazy">
+        <div>
+          <h3 class="package-title">Sunrise Kayaking</h3>
+          <p>Start your day with a peaceful paddle across calm waters as the sun rises over Khavane beach.</p>
+          <a href="bookingform_new.html" class="book-btn">
+            <i class="fa-solid fa-calendar-check"></i> Book Now
+          </a>
+        </div>
+        <div class="price">₹200</div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="mangrove" data-aos="fade-up" data-aos-delay="200">
+      <div class="package">
+        <img src="image/package-Mangrove.jpg" alt="Mangrove Ride" loading="lazy">
+        <div>
+          <h3 class="package-title">Mangrove Kayaking</h3>
+          <p>Paddle through lush green mangrove tunnels and witness hidden natural gems of Konkan.</p>
+          <a href="bookingform_new.html" class="book-btn">
+            <i class="fa-solid fa-calendar-check"></i> Book Now
+          </a>
+        </div>
+        <div class="price">₹299</div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="family" data-aos="fade-up" data-aos-delay="200">
+      <div class="package">
+        <img src="image/package-family.avif" alt="Family Kayaking" loading="lazy">
+        <div>
+          <h3 class="package-title">Family Kayaking</h3>
+          <p>Safe, fun, and educational – our family tours are designed for all age groups to enjoy together.</p>
+          <a href="bookingform_new.html" class="book-btn">
+            <i class="fa-solid fa-calendar-check"></i> Book Now
+          </a>
+        </div>
+        <div class="price">₹599</div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="romantic" data-aos="fade-up" data-aos-delay="200">
+      <div class="package">
+        <img src="image/package-couple.PNG" alt="Romantic Ride" loading="lazy">
+        <div>
+          <h3 class="package-title">Couple Ride</h3>
+          <p>Share a peaceful paddle with your partner while enjoying sunset views on the water.</p>
+          <a href="bookingform_new.html" class="book-btn">
+            <i class="fa-solid fa-calendar-check"></i> Book Now
+          </a>
+        </div>
+        <div class="price">₹299</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Khavane Kayak</h3>
+        <p>
+          Providing unforgettable kayaking experiences in the beautiful Konkan region.
+          Join us for adventure, nature, and memories that last a lifetime.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="photo.html">Gallery</a></li>
+          <li><a href="reviewform.php">Testimonials</a></li>
+          <li><a href="location.html">Location</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Contact Us</h3>
+        <ul class="contact-info">
+          <li><i class="fa-solid fa-location-dot"></i> Khavane Beach Road, Konkan, Maharashtra 402108</li>
+          <li><i class="fa-solid fa-phone"></i> +91 9322361033 / 9137083019</li>
+          <li><i class="fa-solid fa-envelope"></i> khavanekayak@gmail.com</li>
+          <li><i class="fa-solid fa-clock"></i> Open daily 9:00 AM – 7:00 PM</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Khavane Kayak</p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init({ duration: 700, once: true });
+
+    function toggleMenu() {
+      const nav = document.querySelector('.nav-links');
+      const btn = document.querySelector('.mobile-toggle');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('open');
+    }
+
+    // Feature cards highlight
+    document.querySelectorAll('.feature-card').forEach(card => {
+      card.addEventListener('click', e => {
+        document.querySelectorAll('.feature-card.active').forEach(c => c.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+      });
+    });
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.feature-card')) {
+        document.querySelectorAll('.feature-card.active').forEach(c => c.classList.remove('active'));
+      }
+    });
+
+    // Tabs
+    function showTab(event, id) {
+      document.querySelectorAll('.tab').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // Optional: open tab via hash (#mangrove etc.)
+    if (location.hash) {
+      const id = location.hash.replace('#', '');
+      const btn = document.querySelector('.tab[onclick*="' + id + '"]');
+      const panel = document.getElementById(id);
+      if (btn && panel) {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        panel.classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>

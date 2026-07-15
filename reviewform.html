@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Khavane Kayaks - Testimonials</title>
+  <link rel="stylesheet" href="css/reviewform.css">
+  <link rel="stylesheet" href="css/responsive.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+<script>
+  // Safety redirect: move users to PHP version which shows approved reviews
+  try{ if(!/\bno_redirect=1\b/.test(location.search)) location.replace('reviewform.php'); }catch(e){}
+</script>
+
+<header>
+  <nav class="navbar">
+    <div class="logo">
+      <img src="image/LOGO_1.png" alt="Logo"/>
+      <h1>Khavane Kayaks</h1>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="tour.html">Explore Tour</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="photo.html">Gallery</a></li>
+      <li><a href="location.html">Location</a></li>
+      <li><a class="active" href="reviewform.html">Testimonial</a></li>
+    </ul>
+    <div class="nav-buttons">
+      <a href="bookingform_new.html" class="book-btn">
+        <i class="fa-solid fa-calendar-check"></i> Book Now
+      </a>
+    </div>
+
+    <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </nav>
+</header>
+
+<section class="review-hero" data-aos="zoom-in">
+  <div class="hero-inner">
+    <h2>Tell us, how was your visit?</h2>
+    <p>Your feedback helps others discover Khavane Kayaks.</p>
+  </div>
+</section>
+
+<section class="review-section" data-aos="fade-up" data-aos-delay="150">
+  <div class="container">
+    <div class="form-container">
+      <div class="left-side">
+        <img src="image/reviewimg.png" alt="Happy visitors at Khavane Kayaks" loading="lazy">
+      </div>
+
+      <form class="review-form" id="reviewFormReview" action="submit_review.php" method="POST" enctype="multipart/form-data" novalidate>
+        <label class="lbl">How would you rate your experience?</label>
+        <div class="rating">
+          <label><input type="radio" name="rating" value="5" required> ⭐⭐⭐⭐⭐</label>
+          <label><input type="radio" name="rating" value="4"> ⭐⭐⭐⭐</label>
+          <label><input type="radio" name="rating" value="3"> ⭐⭐⭐</label>
+          <label><input type="radio" name="rating" value="2"> ⭐⭐</label>
+          <label><input type="radio" name="rating" value="1"> ⭐</label>
+        </div>
+
+        <label class="lbl">When did you go?</label>
+        <input type="date" id="visit_date_full" required>
+        <input type="hidden" name="visit_date" id="visit_date">
+
+        <label class="lbl">Who did you go with?</label>
+        <div class="chips">
+          <label><input type="checkbox" name="group[]" value="Business"> Business</label>
+          <label><input type="checkbox" name="group[]" value="Couples"> Couples</label>
+          <label><input type="checkbox" name="group[]" value="Family"> Family</label>
+          <label><input type="checkbox" name="group[]" value="Friends"> Friends</label>
+          <label><input type="checkbox" name="group[]" value="Solo"> Solo</label>
+        </div>
+
+        <label class="lbl">Your Name</label>
+        <input type="text" name="user_name" id="rv_user_name" maxlength="100" placeholder="Your full name" required>
+
+        <label class="lbl">Your Phone</label>
+        <input type="tel" name="user_phone" id="rv_user_phone" placeholder="+91 9XXXXXXXXX" pattern="[0-9+\s-]{8,15}" maxlength="15" required>
+
+        <label class="lbl">Title your review</label>
+        <input type="text" name="title" maxlength="120" placeholder="Great experience with family!" required>
+
+        <label class="lbl">Write your review</label>
+        <textarea name="review" rows="5" placeholder="Share details about the route, safety, and overall experience." required></textarea>
+
+        <label class="lbl">Add some photos (optional)</label>
+        <input type="file" name="photo[]" multiple accept=".jpg,.jpeg,.png,.webp,.avif">
+
+        <label class="certify">
+          <input type="checkbox" required>
+          I certify that this review is based on my own experience.
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Submit Review</button>
+          <a href="index.html" class="btn btn-outline">Back to Home</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-column">
+      <h3>Khavane Kayak</h3>
+      <p>
+        Providing unforgettable kayaking experiences in the beautiful Konkan region.
+        Join us for adventure, nature, and memories that last a lifetime.
+      </p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="photo.html">Gallery</a></li>
+        <li><a href="reviewform.html">Testimonials</a></li>
+        <li><a href="location.html">Location</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Contact Us</h3>
+      <ul class="contact-info">
+        <li><i class="fa-solid fa-location-dot"></i> Khavane Beach Road, Konkan, Maharashtra 402108</li>
+        <li><i class="fa-solid fa-phone"></i> +91 9322361033 / 9137083019</li>
+        <li><i class="fa-solid fa-envelope"></i> khavanekayak@gmail.com</li>
+        <li><i class="fa-solid fa-clock"></i> Open daily 9:00 AM – 7:00 PM</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p> Khavane Kayak</p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+  function toggleMenu() {
+    const nav = document.querySelector('.nav-links');
+    const btn = document.querySelector('.mobile-toggle');
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!expanded));
+    nav.classList.toggle('open');
+  }
+
+  (function(){
+    try{
+      const u = JSON.parse(localStorage.getItem('kk_user')||'{}');
+      if(u.phone){
+        const phoneInput = document.getElementById('rv_user_phone');
+        if (phoneInput) phoneInput.value = u.phone;
+      }
+      const storedName = localStorage.getItem('userName');
+      if(storedName){
+        const nameInput = document.getElementById('rv_user_name');
+        if (nameInput) nameInput.value = storedName;
+      }
+    }catch(e){}
+  })();
+
+  // Convert selected date to month abbreviation expected by backend (Jan..Dec)
+  (function(){
+    const form = document.getElementById('reviewFormReview');
+    const dateInput = document.getElementById('visit_date_full');
+    const hiddenMonth = document.getElementById('visit_date');
+    const monthAbbr = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    if(form && dateInput && hiddenMonth){
+      form.addEventListener('submit', function(e){
+        if(dateInput.value){
+          const d = new Date(dateInput.value);
+          if(!isNaN(d.getTime())){
+            hiddenMonth.value = monthAbbr[d.getMonth()];
+          }
+        }
+      });
+    }
+  })();
+</script>
+</body>
+</html>

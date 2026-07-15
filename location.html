@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Khavane Kayaks - Location</title>
+  <link rel="stylesheet" href="css/location.css">
+  <link rel="stylesheet" href="css/responsive.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <div class="logo">
+      <img src="image/LOGO_1.png" alt="Logo"/>
+      <h1>Khavane Kayaks</h1>
+    </div>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="tour.html">Explore Tour</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="photo.html">Gallery</a></li>
+      <li><a class="active" href="location.html">Location</a></li>
+      <li><a href="reviewform.php">Testimonial</a></li>
+    </ul>
+    <a href="bookingform_new.html" class="book-btn">
+      <i class="fa-solid fa-calendar-check"></i> Book Now
+    </a>
+    <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </nav>
+</header>
+
+<section class="map-section" data-aos="fade-up">
+  <div class="container">
+    <h2 class="section-title">Find Us on Map</h2>
+    <div class="map-card">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d60547.79838351824!2d73.6105!3d15.8257!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bbfb1d7e9ddee15%3A0x93c8f57b74f9e2a5!2sKhavane%20Beach!5e0!3m2!1sen!2sin!4v1700000000000"
+        width="100%" height="420" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+      <div class="map-actions">
+        <a class="btn btn-primary" href="https://maps.google.com/?q=Khavane+Beach" target="_blank" rel="noopener">
+          <i class="fa-solid fa-location-arrow"></i> Open in Google Maps
+        </a>
+        <a class="btn btn-outline" href="tel:+919322361033"><i class="fa-solid fa-phone"></i> Call Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how-to-reach" data-aos="fade-up" data-aos-delay="150">
+  <div class="container">
+    <h2 class="section-title">How to Reach Khavane Kayaks</h2>
+    <div class="reach-grid">
+      <div class="reach-card">
+        <i class="fa-solid fa-car"></i>
+        <h3>By Road</h3>
+        <p>Drive via NH-66 or take state transport buses to Vengurla. From Vengurla, Khavane is just 12 km away by taxi or auto.</p>
+      </div>
+      <div class="reach-card">
+        <i class="fa-solid fa-train"></i>
+        <h3>By Rail</h3>
+        <p>The nearest station is <strong>Kudal</strong> (35 km). Hire a taxi or take a local bus from there to reach Khavane.</p>
+      </div>
+      <div class="reach-card">
+        <i class="fa-solid fa-plane"></i>
+        <h3>By Air</h3>
+        <p><strong>Chipi Airport</strong> (25 km) is closest. Dabolim Airport, Goa (100 km), is another option with more flight connectivity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" id="footer">
+  <div class="footer-container">
+    <div class="footer-column">
+      <h3>Khavane Kayak</h3>
+      <p>Providing unforgettable kayaking experiences in the beautiful Konkan region. Join us for adventure, nature, and memories that last a lifetime.</p>
+    </div>
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="photo.html">Gallery</a></li>
+        <li><a href="reviewform.php">Testimonials</a></li>
+        <li><a href="location.html">Location</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h3>Contact Us</h3>
+      <ul class="contact-info">
+        <li><i class="fa-solid fa-location-dot"></i> Khavane Beach Road, Konkan, Maharashtra 402108</li>
+        <li><i class="fa-solid fa-phone"></i> +91 9322361033 / 9137083019</li>
+        <li><i class="fa-solid fa-envelope"></i> khavanekayak@gmail.com</li>
+        <li><i class="fa-solid fa-clock"></i> Open daily 9:00 AM – 7:00 PM</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Khavane Kayak</p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+
+  function toggleMenu() {
+    const nav = document.querySelector('.nav-links');
+    const btn = document.querySelector('.mobile-toggle');
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!expanded));
+    nav.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>

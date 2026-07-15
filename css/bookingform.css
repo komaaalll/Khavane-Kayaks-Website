@@ -1,0 +1,584 @@
+:root{
+  --brand:#0ea5e9;
+  --brand-dark:#0284c7;
+  --dark:#0f172a;
+  --text:#334155;
+  --muted:#64748b;
+  --bg:#f8fafc;
+  --white:#ffffff;
+  --border:#e2e8f0;
+  --shadow:0 10px 30px rgba(2,8,23,0.08);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.6;
+}
+
+/* Navbar */
+header{position:sticky;top:0;z-index:40;background:var(--white);box-shadow:var(--shadow)}
+.navbar{
+  max-width:1200px;margin:0 auto;padding:14px 16px;
+  display:flex;align-items:center;gap:16px;
+}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{height:44px;width:auto;display:block}
+.logo h1{margin:0;font-size:22px;color:var(--brand)}
+.nav-links{
+  list-style:none;margin:0;padding:0;display:flex;gap:18px;align-items:center;flex:1;
+}
+.nav-links a{
+  text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:10px;transition:.2s;
+}
+.nav-links a:hover{color:var(--dark);background:#f1f5f9}
+.nav-links a.active{color:#fff;background:var(--brand)}
+.book-btn{
+  color:#fff;background:var(--brand);padding:10px 14px;border-radius:10px;
+  text-decoration:none;font-weight:600;transition:.2s;
+}
+.book-btn:hover{background:var(--brand-dark)}
+.mobile-toggle{
+  display:none;background:transparent;border:1px solid var(--border);
+  width:40px;height:40px;border-radius:10px;color:var(--dark);
+}
+
+/* Hero */
+.hero{
+  min-height:42vh;display:grid;place-items:center;text-align:center;color:#fff;
+  background:
+    linear-gradient(180deg,rgba(2,6,23,.55),rgba(2,6,23,.55)),
+    url("../image/beach.jpg") center/cover no-repeat;
+}
+.hero .hero-inner{padding:56px 16px}
+.hero h2{margin:0 0 8px;font-size:clamp(28px,4vw,40px);font-weight:800}
+.hero p{margin:0;color:#e2e8f0}
+
+/* Booking */
+.container{max-width:1200px;margin:0 auto;padding:40px 16px}
+.booking-section{background:#fff}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+
+.card{
+  background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--shadow)
+}
+.card h3{margin:0 0 12px;color:var(--dark)}
+
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:grid;gap:6px}
+.field label{font-weight:600;color:var(--dark)}
+.field input,.field select{
+  width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--dark)
+}
+
+/* Summary */
+.summary{
+  margin:8px 0 4px;border-top:1px dashed var(--border);padding-top:10px;
+  display:grid;gap:6px
+}
+.summary > div{display:flex;justify-content:space-between}
+.summary .total strong{font-size:20px}
+
+/* Buttons */
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn{display:inline-block;border-radius:10px;padding:10px 14px;text-decoration:none;transition:.2s}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-outline{border:1px solid var(--border);color:var(--dark);background:#fff}
+.btn-outline:hover{border-color:#cbd5e1}
+.tiny{font-size:12px;color:var(--muted)}
+
+/* Aside */
+.info .ticks{margin:0 0 12px;padding-left:18px}
+.info .ticks li{margin:6px 0;color:var(--text)}
+.contact{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.mini-map{border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.mini-map img{display:block;width:100%;height:180px;object-fit:cover}
+
+/* Footer */
+.site-footer{background:#0b1220;color:#cbd5e1;margin-top:40px}
+.footer-container{max-width:1200px;margin:0 auto;padding:40px 16px;display:grid;grid-template-columns:2fr 1fr 1.5fr;gap:24px}
+.footer-column h3{color:#fff;margin:0 0 10px}
+.footer-column ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.footer-column a{color:#cbd5e1;text-decoration:none}
+.footer-column a:hover{color:#fff}
+.contact-info li{display:flex;gap:10px;align-items:flex-start}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);text-align:center;padding:14px 16px;color:#94a3b8}
+
+/* Modals */
+.modal{
+  position:fixed;inset:0;display:none;place-items:center;background:rgba(2,6,23,0.6);z-index:1000;padding:16px
+}
+.modal.open{display:grid}
+.modal-card{
+  width:min(560px,92vw);background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:16px
+}
+.modal-close{
+  position:absolute;margin:-6px 0 0 -6px;right:16px;top:16px;width:36px;height:36px;border-radius:10px;border:1px solid var(--border);
+  background:#fff;cursor:pointer
+}
+.full{width:100%}
+.muted{color:var(--muted)}
+.form-grid{display:grid;gap:10px;margin:10px 0}
+.otp-row{display:grid;grid-template-columns:1fr auto;gap:8px}
+
+.pay-grid{display:grid;grid-template-columns:220px 1fr;gap:14px;margin-top:10px}
+.qr-wrap{border:1px solid var(--border);border-radius:12px;overflow:hidden;display:grid;place-items:center}
+.qr-wrap img{width:100%;height:100%;object-fit:cover;max-height:260px}
+.pay-info .pay-row{display:flex;justify-content:space-between;margin-bottom:8px}
+.success-box{display:grid;gap:8px;margin:12px 0;border:1px dashed var(--border);border-radius:12px;padding:12px}
+
+/* ===== BOOKING FORM MOBILE RESPONSIVE ===== */
+
+/* Mobile Navigation */
+@media (max-width: 992px) {
+  .nav-links {
+    display: none;
+  }
+  
+  .nav-links.open {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    display: grid;
+    gap: 4px;
+    padding: 10px 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  
+  .mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+  }
+  
+  .book-btn {
+    display: none;
+  }
+
+  /* Layout adjustments */
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .hero {
+    min-height: 35vh;
+  }
+  
+  /* Form improvements */
+  .field input,
+  .field select {
+    font-size: 16px; /* Prevents zoom on iOS */
+    padding: 14px 16px;
+  }
+  
+  /* Contact buttons */
+  .contact {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .contact .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px 12px;
+  }
+  
+  .hero {
+    min-height: 30vh;
+  }
+  
+  .hero-inner {
+    padding: 30px 12px;
+  }
+  
+  .hero h2 {
+    font-size: clamp(20px, 2.5vw, 32px);
+  }
+  
+  .hero p {
+    font-size: 14px;
+  }
+  
+  /* Card improvements */
+  .card {
+    padding: 20px 16px;
+  }
+  
+  .card h3 {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+  
+  /* Form fields */
+  .field {
+    margin-bottom: 16px;
+  }
+  
+  .field label {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  
+  .field input,
+  .field select {
+    padding: 16px;
+    font-size: 16px;
+    border-radius: 12px;
+  }
+  
+  /* Summary section */
+  .summary {
+    margin: 20px 0;
+    padding: 16px;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  
+  .summary .total {
+    font-size: 18px;
+  }
+  
+  /* Actions */
+  .actions {
+    margin-top: 20px;
+  }
+  
+  .actions .btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  
+  /* Info card */
+  .info .ticks {
+    margin-bottom: 20px;
+  }
+  
+  .info .ticks li {
+    font-size: 14px;
+    margin: 8px 0;
+  }
+  
+  /* Mini map */
+  .mini-map img {
+    height: 200px;
+  }
+  
+  .mini-map .btn {
+    margin-top: 12px;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .container {
+    padding: 16px 8px;
+  }
+  
+  .hero {
+    min-height: 25vh;
+  }
+  
+  .hero-inner {
+    padding: 20px 8px;
+  }
+  
+  .hero h2 {
+    font-size: clamp(18px, 2vw, 28px);
+  }
+  
+  .hero p {
+    font-size: 13px;
+  }
+  
+  /* Card adjustments */
+  .card {
+    padding: 16px 12px;
+    margin-bottom: 16px;
+  }
+  
+  .card h3 {
+    font-size: 18px;
+  }
+  
+  /* Form improvements */
+  .field input,
+  .field select {
+    padding: 14px 12px;
+    font-size: 16px;
+  }
+  
+  /* Summary */
+  .summary {
+    padding: 12px;
+  }
+  
+  .summary .total {
+    font-size: 16px;
+  }
+  
+  /* Actions */
+  .actions .btn {
+    padding: 14px 12px;
+    font-size: 15px;
+  }
+  
+  /* Info section */
+  .info .ticks li {
+    font-size: 13px;
+  }
+  
+  /* Contact info */
+  .contact-info li {
+    font-size: 13px;
+    flex-direction: column;
+    text-align: center;
+    gap: 4px;
+  }
+  
+  /* Mini map */
+  .mini-map img {
+    height: 160px;
+  }
+}
+
+/* Payment grid responsive */
+@media (max-width: 576px) {
+  .pay-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .qr-wrap {
+    order: 2;
+  }
+  
+  .pay-info {
+    order: 1;
+  }
+}
+
+/* Modal responsive improvements */
+@media (max-width: 768px) {
+  .modal {
+    padding: 12px;
+  }
+  
+  .modal-card {
+    width: 100%;
+    max-width: 400px;
+    margin: 0;
+    padding: 20px 16px;
+  }
+  
+  .modal-close {
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* Additional mobile fixes for booking form */
+@media (max-width: 768px) {
+  /* Ensure proper mobile navigation */
+  .navbar.open .nav-links {
+    display: flex;
+    position: absolute;
+    top: 60px;
+    left: 12px;
+    right: 12px;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    z-index: 50;
+  }
+  
+  .navbar.open .nav-links a {
+    padding: 12px 16px;
+    text-align: center;
+    border-radius: 8px;
+  }
+  
+  /* Fix form layout issues */
+  .grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px;
+  }
+  
+  .row {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+  
+  /* Ensure form elements are properly sized */
+  .field input,
+  .field select {
+    width: 100% !important;
+    padding: 14px 16px !important;
+    font-size: 16px !important;
+    border-radius: 12px;
+    box-sizing: border-box;
+  }
+  
+  /* Fix button layout */
+  .actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .actions .btn {
+    width: 100% !important;
+    padding: 16px !important;
+    font-size: 16px !important;
+    text-align: center;
+  }
+  
+  /* Fix contact buttons */
+  .contact {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .contact .btn {
+    width: 100% !important;
+    text-align: center;
+  }
+  
+  /* Fix modal responsiveness */
+  .modal {
+    padding: 12px !important;
+  }
+  
+  .modal-content {
+    width: 95vw !important;
+    max-width: 400px !important;
+    margin: 0 !important;
+    padding: 20px 16px !important;
+  }
+  
+  /* Fix login modal buttons */
+  .modal-content button {
+    width: 100% !important;
+    padding: 12px !important;
+    font-size: 16px !important;
+    margin-bottom: 10px !important;
+  }
+  
+  /* Fix input fields in modal */
+  .modal-content input {
+    width: 100% !important;
+    padding: 10px !important;
+    font-size: 16px !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* Small mobile devices - additional fixes */
+@media (max-width: 480px) {
+  /* Ensure all form elements are properly sized */
+  .field input,
+  .field select {
+    padding: 12px 14px !important;
+    font-size: 16px !important;
+  }
+  
+  /* Fix card padding */
+  .card {
+    padding: 16px 12px !important;
+  }
+  
+  /* Fix hero section */
+  .hero {
+    min-height: 25vh !important;
+  }
+  
+  .hero-inner {
+    padding: 20px 8px !important;
+  }
+  
+  .hero h2 {
+    font-size: clamp(18px, 2vw, 28px) !important;
+  }
+  
+  .hero p {
+    font-size: 13px !important;
+  }
+  
+  /* Fix modal for small screens */
+  .modal-content {
+    width: 98vw !important;
+    padding: 16px 12px !important;
+  }
+  
+  .modal-content button {
+    padding: 10px !important;
+    font-size: 15px !important;
+  }
+  
+  .modal-content input {
+    padding: 8px !important;
+    font-size: 16px !important;
+  }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+  .btn,
+  .field input,
+  .field select,
+  .nav-links a,
+  .mobile-toggle {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  
+  .mobile-toggle {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  
+  /* Ensure all interactive elements are touch-friendly */
+  .rating label,
+  .chips label,
+  .modal-content button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+.pay-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.pay-options .btn {
+  width: 100%;
+  justify-content: center;
+}

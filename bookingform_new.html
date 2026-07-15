@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Khavane Kayaks - Book Your Tour</title>
+  <link rel="stylesheet" href="css/bookingform.css">
+  <link rel="stylesheet" href="css/responsive.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .slot-availability {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    
+    .slot-availability.available {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .slot-availability.limited {
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeaa7;
+    }
+    
+    .slot-availability.full {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .availability-text {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .confirm-booking-btn {
+      background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 18px 30px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+      width: 100%;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .confirm-booking-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4);
+    }
+
+    .confirm-booking-btn:active {
+      transform: translateY(0);
+    }
+
+    .booking-summary {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+      border-left: 4px solid #28a745;
+    }
+
+    .booking-summary h4 {
+      color: #28a745;
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 5px 0;
+    }
+
+    .summary-row:last-child {
+      border-top: 2px solid #dee2e6;
+      margin-top: 10px;
+      padding-top: 10px;
+      font-weight: 600;
+      font-size: 16px;
+      color: #28a745;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img src="image\LOGO_1.png" alt="Logo"/>
+        <h1>Khavane Kayaks</h1>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="tour.html">Explore Tour</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="photo.html">Gallery</a></li>
+        <li><a href="location.html">Location</a></li>
+        <li><a href="reviewform.php">Testimonial</a></li>
+      </ul>
+      <div class="nav-buttons">
+        <a href="bookingform_new.html" class="book-btn">
+          <i class="fa-solid fa-calendar-check"></i> Book Now
+        </a>
+      </div>
+
+      <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h2>Book Your Kayak Tour</h2>
+      <p>Fill the form below to confirm your booking</p>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="book" class="booking-section">
+    <div class="container">
+      <div class="grid">
+        <!-- Form -->
+        <form id="bookingForm" class="card">
+          <h3>Booking Details</h3>
+
+          <div class="row">
+            <div class="field">
+              <label>Name *</label>
+              <input type="text" name="name" id="name" placeholder="Your full name" required>
+            </div>
+            <div class="field">
+              <label>Phone *</label>
+              <input type="tel" name="phone" id="phone" placeholder="+91 9XXXXXXXXX" pattern="[0-9+\s-]{8,}" required>
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="field">
+              <label>Email</label>
+              <input type="email" name="email" id="email" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label>Notes</label>
+              <textarea name="notes" id="notes" placeholder="Any special requests?"></textarea>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label>Date *</label>
+              <input type="date" name="date" id="date" required>
+            </div>
+            <div class="field">
+              <label>Time Slot *</label>
+              <select name="slot" id="slotSelect" required>
+                <option value="morning" selected>Morning (9:00 AM)</option>
+                <option value="sunrise">Sunrise (6:00 AM)</option>
+                <option value="sunset">Sunset (5:30 PM)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label>Package *</label>
+              <select name="package" id="package" required>
+                <option value="mangrove" data-price="299" selected>Mangrove Trail – ₹299</option>
+                <option value="sunrise" data-price="200">Sunrise Mangrove – ₹200</option>
+                <option value="family" data-price="599">Family Fun – ₹599</option>
+                <option value="romantic" data-price="299">Couple Ride – ₹299</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Number of People *</label>
+              <input type="number" name="people" id="people" min="1" max="12" value="2" required>
+            </div>
+          </div>
+
+          <!-- Booking Summary -->
+          <div class="booking-summary">
+            <h4><i class="fa-solid fa-receipt"></i> Booking Summary</h4>
+            <div class="summary-row">
+              <span>Package:</span>
+              <span id="summaryPackage">Mangrove Trail – ₹299</span>
+            </div>
+            <div class="summary-row">
+              <span>People:</span>
+              <span id="summaryPeople">2</span>
+            </div>
+            <div class="summary-row">
+              <span>Per Person:</span>
+              <span id="summaryPerPerson">₹299</span>
+            </div>
+            <div class="summary-row">
+              <span>Total Amount:</span>
+              <span id="summaryTotal">₹598</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="confirm-booking-btn" onclick="confirmBooking()">
+              <i class="fa-solid fa-check-circle"></i> CONFIRM BOOKING
+            </button>
+          </div>
+
+          <p class="tiny">After confirmation, you'll be redirected to login and payment</p>
+        </form>
+
+        <!-- Info -->
+        <aside class="card info">
+          <h3>Quick Info</h3>
+          <ul class="ticks">
+            <li>✅ Safe & Certified</li>
+            <li>✅ Family Friendly</li>
+            <li>✅ Scenic Routes</li>
+            <li>✅ Professional Guides</li>
+            <li>✅ All Equipment Provided</li>
+          </ul>
+
+          <div class="contact">
+            <a class="btn btn-outline" href="tel:+919322361033"><i class="fa-solid fa-phone"></i> Call</a>
+            <a class="btn btn-outline" href="https://wa.me/919137083019" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          </div>
+
+          <div class="mini-map">
+            <img src="image/map.png" alt="Khavane map" loading="lazy" style="width: 100%; border-radius: 8px; margin: 15px 0;">
+            <a class="btn btn-primary" href="https://maps.google.com/?q=Khavane+Beach" target="_blank" rel="noopener" style="width: 100%; text-align: center;">
+              <i class="fa-solid fa-map-marker-alt"></i> Open in Maps
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Khavane Kayak</h3>
+        <p>Providing unforgettable kayaking experiences in the beautiful Konkan region. Join us for adventure, nature, and memories that last a lifetime.</p>
+      </div>
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="photo.html">Gallery</a></li>
+          <li><a href="reviewform.php">Testimonials</a></li>
+          <li><a href="location.html">Location</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Contact Us</h3>
+        <ul class="contact-info">
+          <li><i class="fa-solid fa-location-dot"></i> Khavane Beach Road, Konkan, Maharashtra 402108</li>
+          <li><i class="fa-solid fa-phone"></i> +91 9322361033 / 9137083019</li>
+          <li><i class="fa-solid fa-envelope"></i> khavanekayak@gmail.com</li>
+          <li><i class="fa-solid fa-clock"></i> Open daily 9:00 AM – 7:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Khavane Kayak</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const nav = document.querySelector('.nav-links');
+      const btn = document.querySelector('.mobile-toggle');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('open');
+    }
+
+    // Elements
+    const pkg = document.getElementById('package');
+    const ppl = document.getElementById('people');
+    const total = document.getElementById('summaryTotal');
+    const form = document.getElementById('bookingForm');
+    const dateEl = document.getElementById('date');
+    const slotSelect = document.getElementById('slotSelect');
+    const peopleEl = document.getElementById('people');
+
+    // Set minimum date to today
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    dateEl.min = today.toISOString().split('T')[0];
+
+    // Auto-fill tomorrow's date
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    dateEl.value = tomorrow.toISOString().split('T')[0];
+
+    // Price calculation and summary update
+    function updatePriceAndSummary() {
+      const opt = pkg.options[pkg.selectedIndex];
+      const price = Number(opt?.dataset.price || 299);
+      const people = Number(ppl.value || 2);
+      const totalAmount = price * people;
+
+      // Update summary
+      document.getElementById('summaryPackage').textContent = opt ? opt.text : '';
+      document.getElementById('summaryPeople').textContent = people;
+      document.getElementById('summaryPerPerson').textContent = '₹' + price;
+      document.getElementById('summaryTotal').textContent = '₹' + totalAmount;
+    }
+
+    // Event listeners
+    pkg.addEventListener('change', updatePriceAndSummary);
+    ppl.addEventListener('input', updatePriceAndSummary);
+    
+    // Initial update
+    updatePriceAndSummary();
+
+    // Confirm Booking Function
+    function confirmBooking() {
+      // Validate form
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const date = document.getElementById('date').value;
+      const slot = document.getElementById('slotSelect').value;
+      const packageValue = document.getElementById('package').value;
+      const people = document.getElementById('people').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      // Check required fields
+      if (!name || !phone || !date || !slot || !packageValue || !people) {
+        alert('Please fill in all required fields marked with *');
+        return;
+      }
+
+      // Validate phone number
+      if (phone.length < 10) {
+        alert('Please enter a valid phone number');
+        return;
+      }
+
+      // Validate date
+      const selectedDate = new Date(date);
+      if (selectedDate < today) {
+        alert('Please select a future date');
+        return;
+      }
+
+      // Get package details
+      const opt = pkg.options[pkg.selectedIndex];
+      const price = Number(opt?.dataset.price || 299);
+      const totalAmount = price * parseInt(people);
+
+      // Create booking data object
+      const bookingData = {
+        name: name,
+        phone: phone,
+        email: email,
+        date: date,
+        slot: slot,
+        package: packageValue,
+        packageText: opt ? opt.text : '',
+        people: parseInt(people),
+        totalAmount: totalAmount,
+        notes: notes,
+        bookingTime: new Date().toISOString(),
+        status: 'pending'
+      };
+
+      console.log('Booking Data:', bookingData);
+
+      // Save booking data to localStorage
+      localStorage.setItem('kk_pending_booking', JSON.stringify(bookingData));
+
+      // Show confirmation message
+      const confirmed = confirm(`Confirm your booking?\n\n${bookingData.packageText}\nDate: ${bookingData.date}\nTime: ${getSlotTime(bookingData.slot)}\nPeople: ${bookingData.people}\nTotal: ₹${bookingData.totalAmount}`);
+      
+      if (confirmed) {
+        // Create URL parameters for login page
+        const params = new URLSearchParams({
+          name: bookingData.name,
+          phone: bookingData.phone,
+          email: bookingData.email,
+          date: bookingData.date,
+          slot: bookingData.slot,
+          package: bookingData.package,
+          packageText: bookingData.packageText,
+          people: bookingData.people,
+          totalAmount: bookingData.totalAmount,
+          notes: bookingData.notes
+        });
+
+        // Redirect to login page
+        window.location.href = 'user_login.html?' + params.toString();
+      }
+    }
+
+    // Helper function to get slot time
+    function getSlotTime(slot) {
+      const slotTimes = {
+        'sunrise': '6:00 AM',
+        'morning': '9:00 AM',
+        'sunset': '5:30 PM'
+      };
+      return slotTimes[slot] || slot;
+    }
+
+    // Form validation on input
+    document.getElementById('phone').addEventListener('input', function(e) {
+      let value = e.target.value.replace(/[^\d\s+\-]/g, '');
+      e.target.value = value;
+    });
+
+    // Real-time validation
+    document.getElementById('name').addEventListener('blur', function() {
+      if (this.value.trim().length < 2) {
+        this.style.borderColor = '#dc3545';
+      } else {
+        this.style.borderColor = '#28a745';
+      }
+    });
+
+    document.getElementById('phone').addEventListener('blur', function() {
+      if (this.value.trim().length < 10) {
+        this.style.borderColor = '#dc3545';
+      } else {
+        this.style.borderColor = '#28a745';
+      }
+    });
+
+    document.getElementById('email').addEventListener('blur', function() {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (this.value && !emailRegex.test(this.value)) {
+        this.style.borderColor = '#dc3545';
+      } else {
+        this.style.borderColor = '#28a745';
+      }
+    });
+  </script>
+</body>
+</html>

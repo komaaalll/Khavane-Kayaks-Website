@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmed | Khavane Kayaks</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+    
+    .success-container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    
+    .success-icon {
+      font-size: 4rem;
+      color: #28a745;
+      margin-bottom: 20px;
+      animation: bounce 2s infinite;
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-10px);
+      }
+      60% {
+        transform: translateY(-5px);
+      }
+    }
+    
+    .success-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 15px;
+    }
+    
+    .success-message {
+      color: #666;
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+    
+    .booking-details {
+      background: #f8f9fa;
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+    
+    .booking-details h3 {
+      color: #333;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #e9ecef;
+    }
+    
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+    
+    .detail-label {
+      color: #666;
+      font-weight: 500;
+    }
+    
+    .detail-value {
+      color: #333;
+      font-weight: 600;
+    }
+    
+    .booking-id {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+    
+    .btn-secondary {
+      background: #f8f9fa;
+      color: #6c757d;
+      border: 2px solid #e9ecef;
+    }
+    
+    .btn-secondary:hover {
+      background: #e9ecef;
+    }
+    
+    .whatsapp-btn {
+      background: #25d366;
+      color: white;
+    }
+    
+    .whatsapp-btn:hover {
+      background: #20ba5a;
+      transform: translateY(-2px);
+    }
+    
+    .important-notes {
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 30px;
+      text-align: left;
+    }
+    
+    .important-notes h4 {
+      color: #856404;
+      margin-bottom: 15px;
+    }
+    
+    .important-notes ul {
+      color: #856404;
+      margin: 0;
+      padding-left: 20px;
+    }
+    
+    .important-notes li {
+      margin-bottom: 8px;
+    }
+    
+    @media (max-width: 768px) {
+      .success-container {
+        padding: 30px 20px;
+      }
+      
+      .action-buttons {
+        flex-direction: column;
+      }
+      
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!--navbar-->
+  <header>
+    <nav class="navbar">
+      <!-- Logo section with brand name -->
+      <div class="logo">
+        <img src="image/LOGO_1.png" alt="Khavane Kayaks logo"/>
+        <h1>Khavane Kayaks</h1>
+      </div>
+
+      <!-- Main navigation menu -->
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="tour.html">Explore Tour</a></li>
+        <li><a href="team.html">Owner</a></li>
+        <li><a href="photo.html">Gallery</a></li>
+        <li><a href="location.html">Location</a></li>
+        <li><a href="reviewform.php">Testimonial</a></li>
+      </ul>
+
+      <!-- Book Now button -->
+      <a href="bookingform.html" class="book-btn">
+        <i class="fa-solid fa-calendar-check"></i> Book Now
+      </a>
+
+      <!-- Mobile menu toggle button -->
+      <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </nav>
+  </header>
+
+  <div class="success-container" style="margin-top: 80px;">
+    <div class="success-icon">
+      <i class="fa-solid fa-check-circle"></i>
+    </div>
+    
+    <h1 class="success-title">Booking Confirmed! 🎉</h1>
+    <p class="success-message">
+      Thank you for choosing Khavane Kayaks! Your booking has been successfully confirmed. 
+      We're excited to provide you with an unforgettable kayaking experience.
+    </p>
+    
+    <div class="booking-id" id="bookingId">Loading...</div>
+    
+    <div class="booking-details">
+      <h3><i class="fa-solid fa-receipt"></i> Booking Details</h3>
+      <div class="detail-row">
+        <span class="detail-label">Package:</span>
+        <span class="detail-value" id="packageName">-</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Date & Time:</span>
+        <span class="detail-value" id="bookingDateTime">-</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">People:</span>
+        <span class="detail-value" id="peopleCount">-</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Total Amount:</span>
+        <span class="detail-value" id="totalAmount">₹0</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Payment Method:</span>
+        <span class="detail-value" id="paymentMethod">-</span>
+      </div>
+    </div>
+    
+    <div class="action-buttons">
+      <a href="index.html" class="btn btn-primary">
+        <i class="fa-solid fa-home"></i> Go to Home
+      </a>
+      <a href="https://wa.me/919137083019" target="_blank" class="btn whatsapp-btn">
+        <i class="fa-brands fa-whatsapp"></i> Contact Us
+      </a>
+      <a href="photo.html" class="btn btn-secondary">
+        <i class="fa-solid fa-images"></i> View Gallery
+      </a>
+      <button onclick="logout()" class="btn btn-secondary">
+        <i class="fa-solid fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+    
+    <div class="important-notes">
+      <h4><i class="fa-solid fa-exclamation-triangle"></i> Important Notes:</h4>
+      <ul>
+        <li>Please arrive 15 minutes before your scheduled time</li>
+        <li>Bring a valid ID proof for verification</li>
+        <li>Wear comfortable clothes and bring a change of clothes</li>
+        <li>Life jackets and safety equipment will be provided</li>
+        <li>In case of bad weather, we'll contact you for rescheduling</li>
+        <li>For any queries, call us at +91 9322361033</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    // Get booking details from URL parameters
+    function loadBookingDetails() {
+      const urlParams = new URLSearchParams(window.location.search);
+      
+      const bookingId = urlParams.get('bookingId') || 'KK' + Date.now().toString().slice(-8);
+      const amount = urlParams.get('amount') || '0';
+      const method = urlParams.get('method') || 'card';
+      
+      // Get other details from localStorage
+      const storedBooking = localStorage.getItem('kk_pending_booking');
+      let bookingData = null;
+      
+      if (storedBooking) {
+        bookingData = JSON.parse(storedBooking);
+      } else {
+        // Fallback data
+        bookingData = {
+          packageText: 'Kayaking Package',
+          date: new Date().toLocaleDateString(),
+          slot: 'morning',
+          people: 2,
+          totalAmount: amount,
+          paymentMethod: method
+        };
+      }
+      
+      // Update the page with booking details
+      document.getElementById('bookingId').textContent = bookingId;
+      document.getElementById('packageName').textContent = bookingData.packageText || 'Kayaking Package';
+      document.getElementById('bookingDateTime').textContent = 
+        `${bookingData.date} at ${getSlotTime(bookingData.slot)}`;
+      document.getElementById('peopleCount').textContent = bookingData.people || 2;
+      document.getElementById('totalAmount').textContent = `₹${bookingData.totalAmount || amount}`;
+      
+      // Update payment method display
+      const paymentMethodText = {
+        'card': 'Card Payment',
+        'cash': 'Pay at Location'
+      };
+      document.getElementById('paymentMethod').textContent = paymentMethodText[method] || 'Card Payment';
+      
+      // Update success message based on payment method
+      const successMessage = document.querySelector('.success-message');
+      if (method === 'cash') {
+        successMessage.innerHTML = `
+          Thank you for choosing Khavane Kayaks! Your booking has been confirmed. 
+          <strong>Please pay ₹${amount} when you arrive at the location.</strong>
+          We're excited to provide you with an unforgettable kayaking experience.
+        `;
+      } else {
+        successMessage.innerHTML = `
+          Thank you for choosing Khavane Kayaks! Your booking has been successfully confirmed and payment received. 
+          We're excited to provide you with an unforgettable kayaking experience.
+        `;
+      }
+      
+      // Clear the pending booking from localStorage
+      localStorage.removeItem('kk_pending_booking');
+    }
+    
+    function getSlotTime(slot) {
+      const slotTimes = {
+        'sunrise': '6:00 AM',
+        'morning': '9:00 AM',
+        'sunset': '5:30 PM'
+      };
+      return slotTimes[slot] || slot;
+    }
+    
+    // Logout function
+    async function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        try {
+          const sessionToken = localStorage.getItem('kk_user_session_token');
+          const phone = localStorage.getItem('kk_user_phone');
+          
+          // Call logout API
+          await fetch('api/user_logout.php', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              session_token: sessionToken,
+              phone: phone
+            })
+          });
+          
+          // Clear localStorage
+          localStorage.removeItem('kk_user_logged_in');
+          localStorage.removeItem('kk_user_name');
+          localStorage.removeItem('kk_user_email');
+          localStorage.removeItem('kk_user_phone');
+          localStorage.removeItem('kk_user_session_token');
+          localStorage.removeItem('kk_user_login_time');
+          localStorage.removeItem('kk_pending_booking');
+          
+          // Redirect to home page
+          window.location.href = 'index.html';
+          
+        } catch (error) {
+          console.error('Logout error:', error);
+          // Still clear localStorage and redirect even if API call fails
+          localStorage.clear();
+          window.location.href = 'index.html';
+        }
+      }
+    }
+    
+    // Load booking details when page loads
+    document.addEventListener('DOMContentLoaded', loadBookingDetails);
+    
+    // Auto-scroll to top
+    window.scrollTo(0, 0);
+  </script>
+</body>
+</html>

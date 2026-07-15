@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login | Khavane Kayaks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{ --bg:#0f172a; --card:#111827; --muted:#94a3b8; --primary:#0ea5e9; --ring:#38bdf8 }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(1200px 600px at 80% -10%, #0ea5e920, transparent), radial-gradient(900px 500px at -10% 120%, #22d3ee20, transparent), var(--bg);font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial;color:#e5e7eb}
+    .wrap{width:100%;max-width:920px;padding:24px}
+    .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+    .hero{background:linear-gradient(180deg, #0ea5e922, #22d3ee10);border:1px solid #1f2937;border-radius:20px;padding:28px;position:relative;overflow:hidden}
+    .hero h1{margin:0 0 10px;font-size:28px}
+    .hero p{margin:0;color:var(--muted)}
+    .spark{position:absolute;inset:auto -40px -40px auto;width:240px;height:240px;background:radial-gradient(closest-side, #0ea5e950, transparent);filter:blur(20px);opacity:.6}
+    .card{background:linear-gradient(180deg, rgba(17,24,39,.75), rgba(17,24,39,.65));backdrop-filter:blur(12px);border:1px solid #1f2937;border-radius:16px;padding:22px;box-shadow:0 20px 50px rgba(2,6,23,.45)}
+    .brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+    .logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg, #0ea5e9, #22c55e);display:grid;place-items:center;font-weight:700}
+    h2{margin:0 0 4px;font-size:20px}
+    .muted{color:var(--muted);margin:0 0 18px}
+    label{display:block;margin:10px 0 6px;color:#cbd5e1;font-size:14px}
+    input{width:100%;padding:12px 14px;border:1px solid #334155;border-radius:10px;background:#0b1220;color:#e2e8f0;outline:none}
+    input:focus{border-color:var(--ring);box-shadow:0 0 0 3px #38bdf833}
+    .btn{width:100%;padding:12px 14px;margin-top:14px;border:none;border-radius:10px;background:linear-gradient(135deg, #0ea5e9, #3b82f6);color:#fff;font-weight:600;cursor:pointer;box-shadow:0 10px 24px rgba(14,165,233,.25)}
+    .row{display:flex;justify-content:space-between;gap:10px}
+    .tiny{font-size:12px;color:var(--muted)}
+    .error{background:#7f1d1d;border:1px solid #fecaca;color:#fee2e2;padding:10px 12px;border-radius:10px;font-size:14px;margin-bottom:10px}
+    @media (max-width: 880px){ .grid{grid-template-columns:1fr;}.hero{order:-1}}
+  </style>
+  </head>
+<body>
+  <div class="wrap">
+    <div class="grid">
+      <div class="hero card">
+        <div class="brand"><div class="logo">KK</div><div>
+          <h1>Khavane Kayaks Admin</h1>
+          <p>Manage bookings, payments and testimonials securely.</p>
+        </div></div>
+        <ul class="tiny" style="line-height:1.8">
+          <li>Approve/Reject reviews with one click</li>
+          <li>Track payments and booking status</li>
+          <li>WhatsApp link to customers</li>
+        </ul>
+        <div class="spark"></div>
+      </div>
+      <form class="card" method="post" action="login.php">
+        <h2>Sign in to Admin</h2>
+        <p class="muted">Use your admin username or email and password.</p>
+        <?php if (!empty($_GET['error'])): ?><div class="error"><?=$_GET['error']?></div><?php endif; ?>
+        <label>Username or Email</label>
+        <input type="text" name="identifier" placeholder="admin or admin@site.com" required>
+        <label>Password</label>
+        <input type="password" name="password" placeholder="••••••••" required>
+        <div class="row"><span class="tiny">Forgot password? Contact support</span></div>
+        <button class="btn" type="submit">Login</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
+
+

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Khavane Kayaks</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+
+  <!--navbar-->
+  <header>
+    <nav class="navbar">
+      <!-- Logo section with brand name -->
+      <div class="logo">
+        <img src="image/LOGO_1.png" alt="Khavane Kayaks logo"/>
+        <h1>Khavane Kayaks</h1>
+      </div>
+
+      <!-- Main navigation menu -->
+      <ul class="nav-links">
+        <li><a class="active" href="index.html">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="tour.html">Explore Tour</a></li>
+        <li><a href="team.html">Owner</a></li>
+        <li><a href="photo.html">Gallery</a></li>
+        <li><a href="location.html">Location</a></li>
+        <li><a href="reviewform.php">Testimonial</a></li>
+      </ul>
+
+      <!-- Book Now button -->
+      <a href="bookingform_new.html" class="book-btn">
+        <i class="fa-solid fa-calendar-check"></i> Book Now
+      </a>
+
+      <!-- Mobile menu toggle button -->
+      <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" data-aos="zoom-in">
+    <div class="hero-content">
+      <h1 data-aos="fade-down">Experience the Thrill of Kayaking</h1>
+      <p data-aos="fade-up" data-aos-delay="200">
+        Paddle through Konkan's hidden mangroves and discover untouched natural beauty.<br>
+        Perfect for adventurers of all levels!
+      </p>
+      <div class="buttons" data-aos="fade-up" data-aos-delay="400">
+        <a href="bookingform_new.html" class="btn btn-primary">BOOK YOUR ADVENTURE</a>
+        <a href="tour.html" class="btn btn-outline">Explore Tours</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking CTA -->
+  <section id="booking" class="booking-section" data-aos="fade-up">
+    <div class="container">
+      <h2>Book Your Kayak Tour</h2>
+      <p>Call or WhatsApp us to reserve your slot today.</p>
+      <div class="booking-actions">
+        <a class="btn btn-primary" href="tel:+919322361033"><i class="fa-solid fa-phone"></i> +91 9322361033</a>
+        <a class="btn btn-outline" href="https://wa.me/919137083019" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!--about-->
+  <section class="about-section" id="about" data-aos="fade-up" data-aos-offset="200" data-aos-duration="800">
+    <div class="about-top-curve" aria-hidden="true"></div>
+    <div class="container">
+      <div class="about-content">
+        <div class="text">
+          <h2><span>About</span> Khavane Kayak</h2>
+          <p>
+            At Khavane Kayaks, we invite you to paddle through paradise! Nestled in the serene beauty of Vengurla,
+            we offer unforgettable kayaking experiences through lush mangrove forests and peaceful backwaters, covering scenic routes of 3–4 km.
+          </p>
+          <ul class="features">
+            <li><i class="fa-solid fa-shield-heart"></i> 100% Safety Record with certified guides and top-quality equipment</li>
+            <li><i class="fa-solid fa-leaf"></i> Eco-friendly tours that preserve the natural environment</li>
+            <li><i class="fa-solid fa-people-group"></i> Great experience for families, individuals, or group tours</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--gallery-->
+  <section class="gallery-section">
+    <div class="container">
+      <h2 class="section-title">Gallery</h2>
+      <div class="gallery-grid">
+        <div class="gallery-card">
+          <img src="image/image.jpg" alt="Kayaking group" loading="lazy"/>
+        </div>
+        <div class="gallery-card">
+          <img src="image/booking.webp" alt="Solo kayaking" loading="lazy"/>
+        </div>
+        <div class="gallery-card">
+          <img src="image/image2.jpg" alt="Sunset kayaking" loading="lazy"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--footer-->
+  <footer class="site-footer">
+    <div class="footer-container">
+
+      <div class="footer-column">
+        <h3>Khavane Kayak</h3>
+        <p>
+          Providing unforgettable kayaking experiences in the beautiful Konkan region.
+          Join us for adventure, nature, and memories that last a lifetime.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="photo.html">Gallery</a></li>
+          <li><a href="reviewform.php">Testimonials</a></li>
+          <li><a href="location.html">Location</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Contact Us</h3>
+        <ul class="contact-info">
+          <li><i class="fa-solid fa-location-dot"></i> Khavane Beach Road, Konkan, Maharashtra 402108</li>
+          <li><i class="fa-solid fa-phone"></i> +91 9322361033 / 9137083019</li>
+          <li><i class="fa-solid fa-envelope"></i> khavanekayak@gmail.com</li>
+          <li><i class="fa-solid fa-clock"></i> Open daily 9:00 AM – 7:00 PM</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>Khavane Kayak</p>
+    </div>
+  </footer>
+
+  <!-- AOS JS -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true });
+
+    /**
+     * Toggle mobile menu visibility
+     * Updates aria-expanded attribute for accessibility
+     * Adds/removes 'open' class for CSS styling
+     */
+    function toggleMenu() {
+      const nav = document.querySelector('.nav-links');
+      const btn = document.querySelector('.mobile-toggle');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      
+      // Toggle aria-expanded for screen readers
+      btn.setAttribute('aria-expanded', String(!expanded));
+      
+      // Toggle mobile menu visibility
+      nav.classList.toggle('open');
+    }
+
+    // Optional: Close mobile menu when clicking on a link
+    document.addEventListener('DOMContentLoaded', function() {
+      const navLinks = document.querySelectorAll('.nav-links a');
+      
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          // Close mobile menu when a link is clicked
+          const nav = document.querySelector('.nav-links');
+          const btn = document.querySelector('.mobile-toggle');
+          
+          nav.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    });
+
+    
+  </script>
+</body>
+</html>

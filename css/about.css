@@ -1,0 +1,491 @@
+:root{
+  --brand:#0ea5e9;
+  --brand-dark:#0284c7;
+  --dark:#0f172a;
+  --text:#334155;
+  --muted:#64748b;
+  --bg:#f8fafc;
+  --white:#ffffff;
+  --border:#e2e8f0;
+  --shadow:0 10px 30px rgba(2,8,23,0.08);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.6;
+}
+
+/* Navbar (tour सारखा) */
+header{position:sticky;top:0;z-index:40;background:var(--white);box-shadow:var(--shadow)}
+.navbar{
+  max-width:1200px;margin:0 auto;padding:14px 16px;
+  display:flex;align-items:center;gap:16px;
+}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{height:44px;width:auto;display:block}
+.logo h1{margin:0;font-size:22px;color:var(--brand)}
+.nav-links{
+  list-style:none;margin:0;padding:0;display:flex;gap:18px;align-items:center;flex:1;
+}
+.nav-links a{
+  text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:10px;transition:.2s;
+}
+.nav-links a:hover{color:var(--dark);background:#f1f5f9}
+.nav-links a.active{color:#fff;background:var(--brand)}
+.book-btn{
+  color:#fff;background:var(--brand);padding:10px 14px;border-radius:10px;
+  text-decoration:none;font-weight:600;transition:.2s;
+}
+.book-btn:hover{background:var(--brand-dark)}
+.mobile-toggle{
+  display:none;background:transparent;border:1px solid var(--border);
+  width:40px;height:40px;border-radius:10px;color:var(--dark);
+}
+
+/* Hero (about साठी) */
+.hero{
+  min-height:50vh;display:grid;place-items:center;text-align:center;color:#fff;
+  background:
+    linear-gradient(180deg,rgba(2,6,23,.55),rgba(2,6,23,.55)),
+    url("../image/home-bg.jpg") center/cover no-repeat;
+}
+.hero .hero-inner{padding:56px 16px}
+.hero h2{margin:0 0 8px;font-size:clamp(28px,4vw,40px);font-weight:800}
+.hero p{margin:0 0 16px;color:#e2e8f0}
+.btn{display:inline-block;border-radius:10px;padding:10px 14px;text-decoration:none;transition:.2s}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+
+/* Layout */
+.container{max-width:1200px;margin:0 auto;padding:40px 16px}
+
+/* About section */
+.about-section{padding:56px 0;background:var(--bg)}
+.about-content{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.about-section h2{margin:0 0 6px;font-size:26px}
+.about-section h2 span{
+  background:linear-gradient(90deg,var(--brand),#22c55e);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.about-section h3{margin:0 0 10px;color:var(--dark)}
+.features{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.image img{width:100%;height:auto;border-radius:14px;box-shadow:var(--shadow)}
+
+/* Specials (Owl) */
+.specials{padding:56px 0;background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.specials-title{margin:0 0 6px;text-align:center;font-size:26px;color:var(--dark)}
+.specials-subtitle{margin:0 0 20px;text-align:center;color:var(--muted)}
+.owl-carousel .item{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.owl-carousel .item img{display:block;width:100%;height:240px;object-fit:cover}
+
+/* Booking mini form */
+.booking-section{padding:56px 0;background:linear-gradient(180deg,#fff,#f8fafc)}
+.booking-card{
+  max-width:880px;margin:0 auto;background:#fff;border:1px solid var(--border);
+  border-radius:16px;padding:24px;box-shadow:var(--shadow)
+}
+.booking-card h2{margin:0 0 8px}
+.booking-card p{margin:0 0 16px;color:var(--muted)}
+.booking-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.booking-form input,.booking-form select{
+  width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--dark)
+}
+.booking-form .full{width:100%;margin-top:8px}
+
+/* Footer */
+.site-footer{background:#0b1220;color:#cbd5e1;margin-top:40px}
+.footer-container{max-width:1200px;margin:0 auto;padding:40px 16px;display:grid;grid-template-columns:2fr 1fr 1.5fr;gap:24px}
+.footer-column h3{color:#fff;margin:0 0 10px}
+.footer-column ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.footer-column a{color:#cbd5e1;text-decoration:none}
+.footer-column a:hover{color:#fff}
+.contact-info li{display:flex;gap:10px;align-items:flex-start}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);text-align:center;padding:14px 16px;color:#94a3b8}
+
+/* ===== ABOUT PAGE MOBILE RESPONSIVE ===== */
+
+/* Tablet and below */
+@media (max-width: 992px) {
+  .nav-links {
+    display: none;
+  }
+  
+  .nav-links.open {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    display: grid;
+    gap: 4px;
+    padding: 10px 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  
+  .mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+  }
+  
+  .book-btn {
+    display: none;
+  }
+
+  /* Layout adjustments */
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: center;
+  }
+  
+  .booking-form .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .owl-carousel .item img {
+    height: 200px;
+  }
+  
+  .hero {
+    min-height: 40vh;
+  }
+  
+  .container {
+    padding: 30px 16px;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px 12px;
+  }
+  
+  .navbar {
+    padding: 10px 12px;
+  }
+  
+  /* Hero section */
+  .hero {
+    min-height: 35vh;
+  }
+  
+  .hero .hero-inner {
+    padding: 40px 12px;
+  }
+  
+  .hero h2 {
+    font-size: clamp(20px, 2.5vw, 32px);
+    margin-bottom: 12px;
+  }
+  
+  .hero p {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  
+  .btn {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+  
+  /* About section */
+  .about-section {
+    padding: 40px 0;
+  }
+  
+  .about-content {
+    gap: 24px;
+  }
+  
+  .about-section h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  
+  .about-section h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  
+  .about-section p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  
+  .features {
+    margin-top: 16px;
+  }
+  
+  .features li {
+    font-size: 14px;
+    padding: 8px 0;
+  }
+  
+  /* Image */
+  .image img {
+    border-radius: 12px;
+  }
+  
+  /* Specials section */
+  .specials {
+    padding: 40px 0;
+  }
+  
+  .specials-title {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  
+  .specials-subtitle {
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+  
+  .owl-carousel .item img {
+    height: 180px;
+  }
+  
+  /* Booking section */
+  .booking-section {
+    padding: 40px 0;
+  }
+  
+  .booking-card {
+    padding: 20px 16px;
+  }
+  
+  .booking-card h2 {
+    font-size: 20px;
+  }
+  
+  .booking-card p {
+    font-size: 14px;
+  }
+  
+  .booking-form input,
+  .booking-form select {
+    padding: 14px 16px;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  /* Footer */
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    text-align: center;
+  }
+  
+  .contact-info li {
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    gap: 4px;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .container {
+    padding: 16px 8px;
+  }
+  
+  .navbar {
+    padding: 8px 8px;
+  }
+  
+  /* Logo */
+  .logo h1 {
+    font-size: 18px;
+  }
+  
+  .logo img {
+    height: 36px;
+  }
+  
+  /* Hero */
+  .hero {
+    min-height: 30vh;
+  }
+  
+  .hero .hero-inner {
+    padding: 30px 8px;
+  }
+  
+  .hero h2 {
+    font-size: clamp(18px, 2vw, 28px);
+  }
+  
+  .hero p {
+    font-size: 13px;
+  }
+  
+  .btn {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+  
+  /* About section */
+  .about-section {
+    padding: 30px 0;
+  }
+  
+  .about-section h2 {
+    font-size: 20px;
+  }
+  
+  .about-section h3 {
+    font-size: 16px;
+  }
+  
+  .about-section p {
+    font-size: 13px;
+  }
+  
+  .features li {
+    font-size: 13px;
+  }
+  
+  /* Specials */
+  .specials {
+    padding: 30px 0;
+  }
+  
+  .specials-title {
+    font-size: 20px;
+  }
+  
+  .specials-subtitle {
+    font-size: 13px;
+  }
+  
+  .owl-carousel .item img {
+    height: 160px;
+  }
+  
+  /* Booking */
+  .booking-section {
+    padding: 30px 0;
+  }
+  
+  .booking-card {
+    padding: 16px 12px;
+  }
+  
+  .booking-card h2 {
+    font-size: 18px;
+  }
+  
+  .booking-card p {
+    font-size: 13px;
+  }
+  
+  .booking-form input,
+  .booking-form select {
+    padding: 12px 14px;
+    font-size: 16px;
+  }
+  
+  /* Footer */
+  .footer-container {
+    padding: 30px 8px;
+  }
+  
+  .footer-column h3 {
+    font-size: 18px;
+  }
+  
+  .contact-info li {
+    font-size: 13px;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 360px) {
+  .container {
+    padding: 12px 6px;
+  }
+  
+  .navbar {
+    padding: 6px 6px;
+  }
+  
+  .logo h1 {
+    font-size: 16px;
+  }
+  
+  .logo img {
+    height: 32px;
+  }
+  
+  .hero h2 {
+    font-size: clamp(16px, 1.8vw, 24px);
+  }
+  
+  .hero p {
+    font-size: 12px;
+  }
+  
+  .btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  
+  .about-section h2 {
+    font-size: 18px;
+  }
+  
+  .about-section h3 {
+    font-size: 15px;
+  }
+  
+  .about-section p {
+    font-size: 12px;
+  }
+  
+  .features li {
+    font-size: 12px;
+  }
+  
+  .specials-title {
+    font-size: 18px;
+  }
+  
+  .specials-subtitle {
+    font-size: 12px;
+  }
+  
+  .owl-carousel .item img {
+    height: 140px;
+  }
+  
+  .booking-card h2 {
+    font-size: 16px;
+  }
+  
+  .booking-card p {
+    font-size: 12px;
+  }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+  .btn,
+  .nav-links a,
+  .mobile-toggle {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .booking-form input,
+  .booking-form select {
+    min-height: 44px;
+  }
+}

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Login | Khavane Kayaks</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .login-container {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+    
+    .logo {
+      margin-bottom: 30px;
+    }
+    
+    .logo img {
+      height: 80px;
+      margin-bottom: 10px;
+    }
+    
+    .logo h1 {
+      color: #333;
+      margin: 0;
+      font-size: 24px;
+    }
+    
+    .login-form {
+      text-align: left;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #555;
+      font-weight: 500;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e1e5e9;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: border-color 0.3s ease;
+      box-sizing: border-box;
+    }
+    
+    .form-group input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+    
+    .otp-section {
+      display: none;
+      margin-top: 20px;
+    }
+    
+    .otp-section.show {
+      display: block;
+    }
+    
+    .otp-input {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    
+    .otp-input input {
+      width: 50px;
+      height: 50px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      border: 2px solid #e1e5e9;
+      border-radius: 10px;
+    }
+    
+    .otp-input input:focus {
+      border-color: #667eea;
+    }
+    
+    .btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 10px;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+    
+    .btn-secondary {
+      background: #f8f9fa;
+      color: #6c757d;
+      border: 2px solid #e9ecef;
+    }
+    
+    .btn-secondary:hover {
+      background: #e9ecef;
+    }
+    
+    .message {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    
+    .message.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .message.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .resend-otp {
+      color: #667eea;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    
+    .resend-otp:hover {
+      text-decoration: underline;
+    }
+    
+    .back-link {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+    }
+    
+    .back-link:hover {
+      color: #f0f0f0;
+    }
+    
+    .login-tabs {
+      display: flex;
+      margin-bottom: 30px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .tab-btn {
+      flex: 1;
+      padding: 12px 8px;
+      border: none;
+      background: #f8f9fa;
+      color: #6c757d;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    
+    .tab-btn.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .tab-btn:hover:not(.active) {
+      background: #e9ecef;
+    }
+    
+    .login-section {
+      display: none;
+    }
+    
+    .login-section.active {
+      display: block;
+    }
+    
+    .login-links {
+      text-align: center;
+      margin-top: 15px;
+    }
+    
+    .login-links a {
+      color: #667eea;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    
+    .login-links a:hover {
+      text-decoration: underline;
+    }
+    
+    .google-signin-btn {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+    }
+    
+    @media (max-width: 768px) {
+      .tab-btn {
+        font-size: 12px;
+        padding: 10px 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="bookingform.html" class="back-link">
+    <i class="fa-solid fa-arrow-left"></i> Back to Booking
+  </a>
+  
+  <div class="login-container">
+    <div class="logo">
+      <img src="image/LOGO_1.png" alt="Khavane Kayaks">
+      <h1>Khavane Kayaks</h1>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+      <a href="bookingform.html" class="book-btn" style="color: #fff; background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%); padding: 12px 20px; border-radius: 12px; text-decoration: none; font-weight: 700; transition: all 0.3s ease; border: none; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3); position: relative; overflow: hidden; text-transform: uppercase; letter-spacing: 0.5px;">
+        <i class="fa-solid fa-calendar-check"></i> Book Now
+      </a>
+    </div>
+    
+    <div class="login-form">
+      <h2 style="text-align: center; margin-bottom: 20px; color: #333;">Login to Continue</h2>
+      <div id="bookingInfo" style="background: #e8f5e8; border: 1px solid #c3e6cb; border-radius: 10px; padding: 15px; margin-bottom: 20px; text-align: center;">
+        <i class="fa-solid fa-calendar-check" style="color: #28a745; margin-right: 8px;"></i>
+        <span style="color: #155724; font-weight: 500;">Booking Details Saved</span>
+        <div style="font-size: 14px; color: #666; margin-top: 5px;">
+          Complete login to proceed with payment
+        </div>
+      </div>
+      
+      <!-- Google Login Only -->
+      <div id="googleSection" class="login-section active">
+        <div class="google-login">
+          <p style="text-align: center; color: #666; margin-bottom: 20px;">
+            Sign in with your Google account
+          </p>
+          <div id="g_id_signin" class="google-signin-btn"></div>
+        </div>
+      </div>
+      
+      <div id="message" class="message" style="display: none;"></div>
+    </div>
+  </div>
+
+  <script>
+    // Check if there's pending booking data
+    let pendingBooking = localStorage.getItem('kk_pending_booking');
+    const bookingInfo = document.getElementById('bookingInfo');
+
+    // If not in localStorage, try to get from URL parameters
+    if (!pendingBooking) {
+      const urlParams = new URLSearchParams(window.location.search);
+      const name = urlParams.get('name');
+      if (name) {
+        const bookingData = {
+          name: name,
+          phone: urlParams.get('phone') || '',
+          email: urlParams.get('email') || '',
+          date: urlParams.get('date') || '',
+          slot: urlParams.get('slot') || '',
+          package: urlParams.get('package') || '',
+          packageText: urlParams.get('packageText') || '',
+          people: parseInt(urlParams.get('people')) || 1,
+          totalAmount: parseFloat(urlParams.get('totalAmount')) || 0,
+          notes: urlParams.get('notes') || ''
+        };
+
+        // Save to localStorage
+        localStorage.setItem("kk_pending_booking", JSON.stringify(bookingData));
+        pendingBooking = JSON.stringify(bookingData);
+
+        console.log("Pending Booking Data Saved from URL:", bookingData);
+      }
+    }
+
+
+    if (!pendingBooking) {
+      // No pending booking, show booking prompt
+      console.log('No pending booking data found, showing booking prompt');
+      bookingInfo.innerHTML = `
+        <i class="fa-solid fa-calendar-plus" style="color: #17a2b8; margin-right: 8px;"></i>
+        <span style="color: #0c5460; font-weight: 500;">Ready to Book?</span>
+        <div style="font-size: 14px; color: #666; margin-top: 5px;">
+          Login first, then fill out the booking form
+        </div>
+        <div style="font-size: 12px; color: #999; margin-top: 3px;">
+          Complete login to access booking options
+        </div>
+      `;
+    } else {
+      // Display booking info
+      try {
+        const bookingData = JSON.parse(pendingBooking);
+        bookingInfo.innerHTML = `
+          <i class="fa-solid fa-calendar-check" style="color: #28a745; margin-right: 8px;"></i>
+          <span style="color: #155724; font-weight: 500;">Booking Details Saved</span>
+          <div style="font-size: 14px; color: #666; margin-top: 5px;">
+            ${bookingData.packageText} - ₹${bookingData.totalAmount} - ${bookingData.people} people
+          </div>
+          <div style="font-size: 12px; color: #999; margin-top: 3px;">
+            Complete login to proceed with payment
+          </div>
+        `;
+      } catch (error) {
+        console.error('Error parsing booking data:', error);
+        // Fallback to booking prompt
+        bookingInfo.innerHTML = `
+          <i class="fa-solid fa-calendar-plus" style="color: #17a2b8; margin-right: 8px;"></i>
+          <span style="color: #0c5460; font-weight: 500;">Ready to Book?</span>
+          <div style="font-size: 14px; color: #666; margin-top: 5px;">
+            Login first, then fill out the booking form
+          </div>
+        `;
+      }
+    }
+    
+    // Google Sign-In initialization
+    function initializeGoogleSignIn() {
+      if (typeof google !== 'undefined' && google.accounts && google.accounts.id) {
+        google.accounts.id.initialize({
+          client_id: '571467794536-sl30598s5c64gqqlfeisrl9elpcolvb8.apps.googleusercontent.com',
+          callback: handleGoogleSignIn,
+          auto_select: false,
+          cancel_on_tap_outside: true
+        });
+        
+        google.accounts.id.renderButton(
+          document.getElementById('g_id_signin'),
+          { 
+            theme: 'outline', 
+            size: 'large', 
+            shape: 'pill', 
+            width: 280,
+            text: 'signin_with'
+          }
+        );
+      } else {
+        console.warn('Google SDK not ready yet, retrying...');
+        retryInitializeGoogle();
+      }
+    }
+
+    // Retry logic to wait for async SDK load
+    let gInitAttempts = 0;
+    function retryInitializeGoogle() {
+      if (gInitAttempts > 20) { // ~6 seconds max
+        showMessage('Unable to load Google Login. Please refresh and try again.', 'error');
+        return;
+      }
+      gInitAttempts++;
+      setTimeout(() => {
+        if (typeof google !== 'undefined' && google.accounts && google.accounts.id) {
+          initializeGoogleSignIn();
+        } else {
+          retryInitializeGoogle();
+        }
+      }, 300);
+    }
+    
+    // Handle Google Sign-In response
+    function handleGoogleSignIn(response) {
+      try {
+        const payload = JSON.parse(atob(response.credential.split('.')[1]));
+        const name = payload.name || 'Google User';
+        const email = payload.email || '';
+        
+        // Login successful
+        localStorage.setItem('kk_user_logged_in', 'true');
+        localStorage.setItem('kk_user_name', name);
+        localStorage.setItem('kk_user_email', email);
+        localStorage.setItem('kk_user_login_time', Date.now().toString());
+
+        // Set session cookie for server-side authentication
+        document.cookie = "kk_session_token=demo_token_google; path=/; max-age=86400"; // 24 hours
+        
+        showMessage('Google login successful! Redirecting...', 'success');
+
+        setTimeout(() => {
+          const pendingBooking = localStorage.getItem('kk_pending_booking');
+          if (pendingBooking) {
+            window.location.href = 'payment_options.php';
+          } else {
+            window.location.href = 'bookingform.html';
+          }
+        }, 1500);
+      } catch (error) {
+        console.error('Google Sign-In error:', error);
+        showMessage('Google login failed. Please try again.', 'error');
+      }
+    }
+    
+    function showMessage(text, type) {
+      const messageEl = document.getElementById('message');
+      messageEl.textContent = text;
+      messageEl.className = `message ${type}`;
+      messageEl.style.display = 'block';
+      
+      setTimeout(() => {
+        messageEl.style.display = 'none';
+      }, 5000);
+    }
+    
+    // Initialize Google Sign-In on load (and retry if needed)
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initializeGoogleSignIn);
+    } else {
+      initializeGoogleSignIn();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thank You - Khavane Kayaks</title>
+  <link rel="stylesheet" href="css/reviewform.css">
+  <link rel="stylesheet" href="css/responsive.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    .thank-you-container {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .thank-you-card {
+      background: white;
+      padding: 60px 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      max-width: 600px;
+      width: 100%;
+    }
+    .success-icon {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 30px;
+      animation: bounce 1s ease-in-out;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+    }
+    .success-icon i {
+      font-size: 60px;
+      color: white;
+    }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-20px); }
+      60% { transform: translateY(-10px); }
+    }
+    .thank-you-title {
+      font-size: 2.5rem;
+      color: #1e293b;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+    .thank-you-message {
+      font-size: 1.2rem;
+      color: #64748b;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 12px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+      color: white;
+      box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(14, 165, 233, 0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #0ea5e9;
+      border: 2px solid #0ea5e9;
+    }
+    .btn-outline:hover {
+      background: #0ea5e9;
+      color: white;
+    }
+    .countdown {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <div class="logo">
+      <img src="image/LOGO_1.png" alt="Logo"/>
+      <h1>Khavane Kayaks</h1>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="tour.html">Explore Tour</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="photo.html">Gallery</a></li>
+      <li><a href="location.html">Location</a></li>
+      <li><a class="active" href="reviewform.php">Testimonial</a></li>
+    </ul>
+    <div class="nav-buttons">
+      <a href="bookingform.html" class="book-btn">
+        <i class="fa-solid fa-calendar-check"></i> Book Now
+      </a>
+    </div>
+
+    <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </nav>
+</header>
+
+<div class="thank-you-container">
+  <div class="thank-you-card">
+    <div class="success-icon">
+      <i class="fa-solid fa-check"></i>
+    </div>
+    
+    <h1 class="thank-you-title">Thank You! 🙏</h1>
+    
+    <p class="thank-you-message">
+      <strong style="color: #10b981; font-size: 1.3rem;">Your review has been submitted successfully!</strong><br><br>
+      We really appreciate you taking the time to share your experience with us. Your feedback helps us improve our services and helps other adventurers discover the beauty of Khavane Kayaks.<br><br>
+      <span style="color: #059669; font-weight: 600;">Your review will be published after admin approval.</span>
+    </p>
+    
+    <div class="action-buttons">
+      <a href="index.html" class="btn btn-primary">
+        <i class="fa-solid fa-home"></i> Back to Home
+      </a>
+      <a href="reviewform.php" class="btn btn-outline">
+        <i class="fa-solid fa-star"></i> Write Another Review
+      </a>
+    </div>
+    
+    
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-column">
+      <h3>Khavane Kayak</h3>
+      <p>
+        Providing unforgettable kayaking experiences in the beautiful Konkan region.
+        Join us for adventure, nature, and memories that last a lifetime.
+      </p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="photo.html">Gallery</a></li>
+        <li><a href="reviewform.php">Testimonials</a></li>
+        <li><a href="location.html">Location</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Contact Us</h3>
+      <ul class="contact-info">
+        <li><i class="fa-solid fa-location-dot"></i> Khavane Beach Road, Konkan, Maharashtra 402108</li>
+        <li><i class="fa-solid fa-phone"></i> +91 9322361033 / 9137083019</li>
+        <li><i class="fa-solid fa-envelope"></i> khavanekayak@gmail.com</li>
+        <li><i class="fa-solid fa-clock"></i> Open daily 9:00 AM – 7:00 PM</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p> Khavane Kayak</p>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const nav = document.querySelector('.nav-links');
+    const btn = document.querySelector('.mobile-toggle');
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!expanded));
+    nav.classList.toggle('open');
+  }
+
+  // Auto-show success message
+  document.addEventListener('DOMContentLoaded', function() {
+    // Add a pulsing effect to the success icon
+    const successIcon = document.querySelector('.success-icon');
+    if (successIcon) {
+      successIcon.style.animation = 'bounce 1s ease-in-out, pulse 2s infinite';
+    }
+    
+    // Add pulse animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes pulse {
+        0% { box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3); }
+        50% { box-shadow: 0 10px 30px rgba(16, 185, 129, 0.6), 0 0 0 10px rgba(16, 185, 129, 0.1); }
+        100% { box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3); }
+      }
+    `;
+    document.head.appendChild(style);
+  });
+</script>
+</body>
+</html>

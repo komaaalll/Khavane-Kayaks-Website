@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Khavane Kayaks - Book Your Tour</title>
+  <link rel="stylesheet" href="css/bookingform.css">
+  <link rel="stylesheet" href="css/responsive.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .slot-availability {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    
+    .slot-availability.available {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .slot-availability.limited {
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeaa7;
+    }
+    
+    .slot-availability.full {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .availability-text {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img src="image\LOGO_1.png" alt="Logo"/>
+        <h1>Khavane Kayaks</h1>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="tour.html">Explore Tour</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="photo.html">Gallery</a></li>
+        <li><a href="location.html">Location</a></li>
+        <li><a href="reviewform.php">Testimonial</a></li>
+      </ul>
+      <div class="nav-buttons">
+        <a href="bookingform.html" class="book-btn">
+          <i class="fa-solid fa-calendar-check"></i> Book Now
+        </a>
+      </div>
+
+      <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h2>Quick Booking</h2>
+      <p>Book your kayak tour in 30 seconds</p>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="book" class="booking-section">
+    <div class="container">
+      <div class="grid">
+        <!-- Form -->
+        <form id="bookingForm" class="card">
+          <h3>Quick Book</h3>
+
+          <div class="row">
+            <div class="field">
+              <label>Name</label>
+              <input type="text" name="name" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label>Phone</label>
+              <input type="tel" name="phone" placeholder="+91 9XXXXXXXXX" pattern="[0-9+\s-]{8,}" required>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>Email</label>
+              <input type="email" name="email" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label>Notes</label>
+              <textarea name="notes" placeholder="Any special request?"></textarea>
+            </div>
+          </div>
+
+
+          <div class="row">
+            <div class="field">
+              <label>Date</label>
+              <input type="date" name="date" id="date" required>
+            </div>
+            <div class="field">
+              <label>Time</label>
+              <select name="slot" id="slotSelect" required>
+                <option value="morning" selected>Morning (9:00 AM)</option>
+                <option value="sunrise">Sunrise (6:00 AM)</option>
+                <option value="sunset">Sunset (5:30 PM)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label>Package</label>
+              <select name="package" id="package" required>
+                <option value="mangrove" data-price="299" selected>Mangrove Trail – ₹299</option>
+                <option value="sunrise" data-price="200">Sunrise Mangrove – ₹200</option>
+                <option value="family" data-price="599">Family Fun – ₹599</option>
+                <option value="romantic" data-price="299">Couple Ride – ₹299</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>People</label>
+              <input type="number" name="people" id="people" min="1" max="12" value="2" required>
+            </div>
+          </div>
+
+          <div class="summary">
+            <div class="total">
+              <span>Total</span>
+              <strong id="total">₹598</strong>
+            </div>
+          </div>
+
+          <div class="actions">
+            <a href="user_login.html" class="btn btn-primary" style="width: 100%; font-size: 18px; padding: 18px; text-decoration: none; display: block; text-align: center;">
+              <i class="fa-solid fa-credit-card"></i> BOOK & PAY NOW
+            </a>
+          </div>
+
+          <p class="tiny">Payment via Card or Cash - Quick & Secure</p>
+        </form>
+
+        <!-- Info -->
+        <aside class="card info">
+          <h3>Quick Info</h3>
+          <ul class="ticks">
+            <li>✅ Safe & Certified</li>
+            <li>✅ Family Friendly</li>
+            <li>✅ Scenic Routes</li>
+          </ul>
+
+          <div class="contact">
+            <a class="btn btn-outline" href="tel:+919322361033"><i class="fa-solid fa-phone"></i> Call</a>
+            <a class="btn btn-outline" href="https://wa.me/919137083019" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          </div>
+
+          <div class="mini-map">
+            <img src="image/map.png" alt="Khavane map" loading="lazy" style="width: 100%; border-radius: 8px; margin: 15px 0;">
+            <a class="btn btn-primary" href="https://maps.google.com/?q=Khavane+Beach" target="_blank" rel="noopener" style="width: 100%; text-align: center;">
+              <i class="fa-solid fa-map-marker-alt"></i> Open in Maps
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+    <div class="modal-content" style="background: white; padding: 30px; border-radius: 15px; max-width: 400px; width: 90%; text-align: center; position: relative;">
+      <button onclick="closeLoginModal()" style="position: absolute; top: 10px; right: 15px; background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+      
+      <div style="margin-bottom: 20px;">
+        <img src="image/LOGO_1.png" alt="Khavane Kayaks" style="height: 60px; margin-bottom: 10px;">
+        <h2 style="color: #333; margin: 0;">Login to Continue</h2>
+        <p style="color: #666; margin: 10px 0;">Complete your booking with payment</p>
+  </div>
+
+      <div style="margin-bottom: 20px;">
+        <button onclick="loginWithGoogle()" style="width: 100%; padding: 12px; background: #4285f4; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+          <i class="fa-brands fa-google"></i> Login with Google
+        </button>
+        
+        <button onclick="loginWithPhone()" style="width: 100%; padding: 12px; background: #25d366; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+          <i class="fa-solid fa-phone"></i> Login with Phone
+        </button>
+        
+        <button onclick="loginAsGuest()" style="width: 100%; padding: 12px; background: #6c757d; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;">
+          <i class="fa-solid fa-user"></i> Continue as Guest
+        </button>
+      </div>
+      
+      <div id="phoneLoginSection" style="display: none; text-align: left;">
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; margin-bottom: 5px; color: #555;">Phone Number</label>
+          <input type="tel" id="phoneInput" placeholder="+91 9XXXXXXXXX" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;">
+      </div>
+        <button onclick="sendOTP()" style="width: 100%; padding: 10px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer;">
+          Send OTP
+        </button>
+        
+        <div id="otpSection" style="display: none; margin-top: 15px;">
+          <label style="display: block; margin-bottom: 5px; color: #555;">Enter OTP</label>
+          <input type="text" id="otpInput" placeholder="1234" maxlength="4" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; text-align: center; font-size: 18px;">
+          <button onclick="verifyOTP()" style="width: 100%; padding: 10px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px;">
+            Verify OTP
+          </button>
+      </div>
+      </div>
+
+      <div id="loginMessage" style="margin-top: 15px; padding: 10px; border-radius: 5px; display: none;"></div>
+  </div>
+</div>
+
+  <!-- Success Modal -->
+  <div id="successModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('successModal')">&times;</button>
+      <h3>Booking Confirmed ��</h3>
+      <p>Your booking has been recorded. We'll contact you shortly.</p>
+      <div class="success-box">
+        <div><span>Booking ID</span><strong id="bkId">—</strong></div>
+        <div><span>Total Paid</span><strong id="bkAmt">₹0</strong></div>
+      </div>
+      <a href="index.html" class="btn btn-primary">Go to Home</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Khavane Kayak</h3>
+        <p>Providing unforgettable kayaking experiences in the beautiful Konkan region. Join us for adventure, nature, and memories that last a lifetime.</p>
+      </div>
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="photo.html">Gallery</a></li>
+          <li><a href="reviewform.php">Testimonials</a></li>
+          <li><a href="location.html">Location</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Contact Us</h3>
+        <ul class="contact-info">
+          <li><i class="fa-solid fa-location-dot"></i> Khavane Beach Road, Konkan, Maharashtra 402108</li>
+          <li><i class="fa-solid fa-phone"></i> +91 9322361033 / 9137083019</li>
+          <li><i class="fa-solid fa-envelope"></i> khavanekayak@gmail.com</li>
+          <li><i class="fa-solid fa-clock"></i> Open daily 9:00 AM – 7:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Khavane Kayak</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const nav = document.querySelector('.nav-links');
+      const btn = document.querySelector('.mobile-toggle');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('open');
+    }
+
+    // Elements
+    const pkg = document.getElementById('package');
+    const ppl = document.getElementById('people');
+    const base = document.getElementById('base');
+    const count = document.getElementById('count');
+    const total = document.getElementById('total');
+    const form = document.getElementById('bookingForm');
+    const dateEl = document.getElementById('date');
+    const slotSelect = document.getElementById('slotSelect');
+    const peopleEl = document.getElementById('people');
+    const wh = document.getElementById('whLink');
+    const availabilityEl = document.getElementById('slotAvailability');
+
+    // Modals
+    const loginModal = document.getElementById('loginModal');
+    const paymentModal = document.getElementById('paymentModal');
+    const successModal = document.getElementById('successModal');
+
+    // Login inputs
+    const loginPhone = document.getElementById('loginPhone');
+    const otpInput = document.getElementById('otpInput');
+    const loginMsg = document.getElementById('loginMsg');
+
+
+    // min date = today
+    const today = new Date(); today.setHours(0,0,0,0);
+    dateEl.min = today.toISOString().split('T')[0];
+
+    // Price calc
+    function updatePrice(){
+      const opt = pkg.options[pkg.selectedIndex];
+      const price = Number(opt?.dataset.price || 299);
+      const people = Number(ppl.value || 2);
+      total.textContent = '₹' + (price * people);
+    }
+    pkg.addEventListener('change', updatePrice);
+    ppl.addEventListener('input', updatePrice);
+    updatePrice();
+
+    // WhatsApp link preview
+    function buildWhatsAppText(data){
+      const lines = [
+        '*Khavane Kayaks Booking Request*',
+        'Name: ' + data.name,
+        'Phone: ' + data.phone,
+        'Email: ' + data.email,
+        'Date: ' + data.date,
+        'Slot: ' + data.slot,
+        'Package: ' + data.packageText,
+        'People: ' + data.people,
+        'Notes: ' + (data.notes || '-'),
+        'Total: ' + total.textContent
+      ];
+      return encodeURIComponent(lines.join('\n'));
+    }
+    function updateWhatsAppHref(){
+      const fd = new FormData(form);
+      const opt = pkg.options[pkg.selectedIndex];
+      const data = {
+        name: fd.get('name') || '',
+        phone: fd.get('phone') || '',
+        email: fd.get('email') || '',
+        date: fd.get('date') || '',
+        slot: fd.get('slot') || '',
+        packageText: opt ? opt.text : '',
+        people: fd.get('people') || '',
+        notes: fd.get('notes') || ''
+      };
+      wh.href = 'https://wa.me/919137083019?text=' + buildWhatsAppText(data);
+    }
+    form.addEventListener('input', updateWhatsAppHref);
+    updateWhatsAppHref();
+    
+
+    // Auto-fill tomorrow's date
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    dateEl.value = tomorrow.toISOString().split('T')[0];
+
+    // Handle BOOK & PAY NOW button click
+    document.querySelector('.actions a').addEventListener('click', function(e) {
+      e.preventDefault();
+
+      const fd = new FormData(form);
+      const opt = pkg.options[pkg.selectedIndex];
+
+      // Validate required fields
+      const name = fd.get('name').trim();
+      const phone = fd.get('phone').trim();
+      const date = fd.get('date');
+      const slot = fd.get('slot');
+
+      if (!name || !phone || !date || !slot) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+
+      // Get the total amount from the displayed total
+      const totalAmount = total.textContent.replace('₹', '');
+
+      // Create booking data object
+      const bookingData = {
+        name: name,
+        phone: phone,
+        email: fd.get('email') || '',
+        date: date,
+        slot: slot,
+        package: fd.get('package'),
+        packageText: opt ? opt.text : '',
+        people: parseInt(fd.get('people')) || 1,
+        totalAmount: parseFloat(totalAmount) || 0,
+        notes: fd.get('notes') || ''
+      };
+
+      // Validate booking data
+      console.log('Booking data:', bookingData);
+
+      // Save booking data to localStorage as backup
+      localStorage.setItem('kk_pending_booking', JSON.stringify(bookingData));
+
+      // Create URL parameters
+      const params = new URLSearchParams({
+        name: bookingData.name,
+        phone: bookingData.phone,
+        email: bookingData.email,
+        date: bookingData.date,
+        slot: bookingData.slot,
+        package: bookingData.package,
+        packageText: bookingData.packageText,
+        people: bookingData.people,
+        totalAmount: bookingData.totalAmount,
+        notes: bookingData.notes
+      });
+
+      // Redirect to user login page with data
+      window.location.href = 'user_login.html?' + params.toString();
+    });
+
+    // Login Modal Functions
+    function showLoginModal() {
+      document.getElementById('loginModal').style.display = 'flex';
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginModal').style.display = 'none';
+    }
+
+    function loginWithGoogle() {
+      // Simple Google login simulation
+      localStorage.setItem('kk_user_logged_in', 'true');
+      localStorage.setItem('kk_user_name', 'Google User');
+      localStorage.setItem('kk_user_email', 'user@gmail.com');
+      localStorage.setItem('kk_user_login_time', Date.now().toString());
+      
+      showLoginMessage('Google login successful! Redirecting...', 'success');
+      setTimeout(() => {
+        window.location.href = 'payment_options.php';
+      }, 1500);
+    }
+
+    function loginWithPhone() {
+      document.getElementById('phoneLoginSection').style.display = 'block';
+    }
+
+    function loginAsGuest() {
+      localStorage.setItem('kk_user_logged_in', 'true');
+      localStorage.setItem('kk_user_name', 'Guest User');
+      localStorage.setItem('kk_user_login_time', Date.now().toString());
+      
+      showLoginMessage('Logged in as guest! Redirecting...', 'success');
+      setTimeout(() => {
+        window.location.href = 'payment_options.php';
+      }, 1500);
+    }
+
+    function sendOTP() {
+      const phone = document.getElementById('phoneInput').value.trim();
+      if (!phone || phone.length < 10) {
+        showLoginMessage('Please enter a valid phone number', 'error');
+        return;
+      }
+      
+      // Simulate OTP sending
+      showLoginMessage('OTP sent to ' + phone + ' (Demo: 1234)', 'success');
+      document.getElementById('otpSection').style.display = 'block';
+    }
+
+    function verifyOTP() {
+      const otp = document.getElementById('otpInput').value.trim();
+      if (otp === '1234') {
+        localStorage.setItem('kk_user_logged_in', 'true');
+        localStorage.setItem('kk_user_phone', document.getElementById('phoneInput').value);
+        localStorage.setItem('kk_user_name', 'Phone User');
+        localStorage.setItem('kk_user_login_time', Date.now().toString());
+        
+        showLoginMessage('OTP verified! Redirecting...', 'success');
+        setTimeout(() => {
+          window.location.href = 'payment_options.php';
+        }, 1500);
+      } else {
+        showLoginMessage('Invalid OTP. Please try again.', 'error');
+      }
+    }
+
+    function showLoginMessage(text, type) {
+      const messageEl = document.getElementById('loginMessage');
+      messageEl.textContent = text;
+      messageEl.className = `message ${type}`;
+      messageEl.style.display = 'block';
+      messageEl.style.background = type === 'success' ? '#d4edda' : '#f8d7da';
+      messageEl.style.color = type === 'success' ? '#155724' : '#721c24';
+      messageEl.style.border = type === 'success' ? '1px solid #c3e6cb' : '1px solid #f5c6cb';
+      
+      setTimeout(() => {
+        messageEl.style.display = 'none';
+      }, 5000);
+    }
+
+  </script>
+</body>
+</html>
